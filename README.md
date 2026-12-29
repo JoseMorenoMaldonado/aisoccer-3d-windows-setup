@@ -132,4 +132,4 @@ Si todo quedó bien configurado, la consola de Webots mostrará el arranque de l
 
 ## Recursos
 
-- Video tutorial: añade aquí el enlace o archivo dentro de `media/`.
+- Video tutorial:

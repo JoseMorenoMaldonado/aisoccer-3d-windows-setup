@@ -2,7 +2,6 @@
 
 Guía paso a paso para instalar y ejecutar **AI Soccer 3D (`aisoccer-3d`)** sobre **Webots R2021a** en Windows, incluyendo las dependencias y soluciones a los errores más comunes de Python, variables de entorno y licencia.
 
-> **Nota de seguridad:** No subas tu archivo `config.json` real a repositorios públicos; contiene tu correo y firma criptográfica vinculada a la dirección MAC de tu equipo.
 
 ## Requisitos y descargas
 

@@ -13,9 +13,36 @@ Guía paso a paso para instalar y ejecutar **AI Soccer 3D (`aisoccer-3d`)** sobr
 
 ## 1. Instalar Python 3.9.13 y evitar conflictos de versión
 
-1. Instala **Python 3.9.13 (64 bits)** desde el ejecutable clásico `python-3.9.13-amd64.exe` y marca **Add Python 3.9 to PATH** antes de pulsar **Install Now**.
-   - *Si usas **Python Install Manager**:* ejecuta `py install 3.9` y obtén la ruta real del ejecutable con `py -3.9 -c "import sys; print(sys.executable)"` (normalmente `C:\Users\%USERNAME%\AppData\Local\Python\pythoncore-3.9-64\python.exe`).
-2. Si instalaste el ejecutable clásico, abre **Configuración > Aplicaciones > Configuración avanzada de aplicaciones > Alias de ejecución de aplicaciones** y desactiva (`Off`) los interruptores de **`python.exe`** y **`python3.exe`** (y `Python (default)` si aparece el administrador de Python) para que Windows no desvíe el comando a Microsoft Store ni a otra versión.
+### Opción A: Con Python Install Manager (si descargaste el instalador general de `python.org`)
+
+Al abrir el asistente de configuración en consola (*Python installation manager configuration helper*), responde exactamente así:
+
+1. **`Add commands directory to your PATH now? [y/N]`** → escribe **`y`** y presiona **Enter** (agrega `C:\Users\%USERNAME%\AppData\Local\Python\bin` al `PATH`).
+
+![Asistente de Python Install Manager](media/01_python_manager_cmd.png)
+
+2. **`Install CPython now? [Y/n]`** → escribe **`n`** y presiona **Enter**.
+   - **Importante:** no pulses Enter en blanco (`Y` viene por defecto), ya que instalaría la última versión de CPython (como `3.15`), incompatible con Webots R2021a. Tampoco ejecutes `py install default`.
+
+![Rechazar la instalación de la última versión de CPython](media/02_not_install.png)
+
+3. **Cierra esa consola, abre una terminal nueva**, instala específicamente **Python 3.9** y obtén la ruta exacta del ejecutable:
+
+   ```cmd
+   py install 3.9
+   py -3.9 -c "import sys; print(sys.executable)"
+   ```
+
+   Guarda la ruta que imprima la segunda línea (normalmente `C:\Users\%USERNAME%\AppData\Local\Python\pythoncore-3.9-64\python.exe`); la usarás en el paso 5 para vincular Webots.
+
+![Instalación de Python 3.9 con py install](media/03_python_install_39.png)
+
+4. Confirma en **Configuración > Aplicaciones > Configuración avanzada de aplicaciones > Alias de ejecución de aplicaciones** que `py.exe` y `pymanager.exe` sigan en **On** y que en una terminal nueva `python --version` devuelva `Python 3.9.13`.
+
+### Opción B: Con el instalador clásico de Python 3.9.13 (64 bits)
+
+1. Descarga y ejecuta `python-3.9.13-amd64.exe` y marca **Add Python 3.9 to PATH** antes de pulsar **Install Now**.
+2. Abre **Configuración > Aplicaciones > Configuración avanzada de aplicaciones > Alias de ejecución de aplicaciones** y desactiva (`Off`) **`python.exe`**, **`python3.exe`** (y `Python (default)` si aparece el administrador de Python) para que Windows no desvíe el comando a Microsoft Store ni a otra versión.
 
 ## 2. Instalar Webots R2021a y descomprimir AI Soccer 3D
 
@@ -35,10 +62,15 @@ Abre el menú Inicio, busca **Editar las variables de entorno del sistema > Vari
   C:\Users\%USERNAME%\AppData\Local\Programs\Webots\lib\controller\python39
   ```
   *(Usar la ruta completa evita fallos si Windows no expande `%WEBOTS_HOME%` en algún intérprete).*
-- **`Path`** (agregar estas rutas y moverlas arriba si existen otras versiones de Python):
+
+![Variables WEBOTS_HOME y PYTHONPATH](media/04_env_webots_pythonpath.png)
+
+- **`Path`** (edita la variable, agrega estas tres rutas y muévelas arriba si existen otras versiones de Python):
   - Carpeta de Python 3.9 (ej. `...\Python\Python39\` o `...\Python\pythoncore-3.9-64\`)
   - Carpeta `Scripts` de Python 3.9
-  - `%WEBOTS_HOME%\lib\controller` *(necesaria para cargar `Controller.dll`)*
+  - `%WEBOTS_HOME%\lib\controller` *(o la ruta completa, necesaria para cargar `Controller.dll`)*
+
+![Rutas agregadas a la variable Path](media/05_env_path.png)
 
 Confirma con **Aceptar** en todas las ventanas.
 
@@ -62,12 +94,17 @@ La salida debe terminar en `ENTORNO_OK` y mostrar:
 2. En **Python command**, pega la ruta completa al `python.exe` de Python 3.9 que imprimió `verify_env.py` y pulsa **OK**.
 3. Ve a **File > Open World...** y abre `worlds\aisoccer.wbt` dentro de tu carpeta de `aisoccer-3d`.
 
+![Configuración de Python command en Webots R2021a](media/06_webots_python_command.png)
+
 ## 6. Activación de licencia (`v1.1.0` / `v1.1.1`)
 
 1. Al abrir `aisoccer.wbt` por primera vez, el estadio mostrará la dirección MAC detectada:
    ```text
    Your mac address is "xx:xx:xx:xx:xx:xx"
    ```
+
+![Mensaje de dirección MAC en Webots](media/07_webots_mac_address.png)
+
 2. Envía esa dirección MAC exacta junto con tu correo electrónico a los organizadores del torneo o tutores para recibir tu firma (`signature`).
 3. Abre `config.json` en la raíz de `aisoccer-3d` y completa el bloque `"license"` respetando mayúsculas/minúsculas exactas del correo y sin espacios ni saltos de línea adicionales:
    ```json
@@ -78,7 +115,9 @@ La salida debe terminar en `ENTORNO_OK` y mostrar:
    ```
 4. Guarda con **Ctrl + S**, vuelve a Webots y presiona **Ctrl + Shift + R** (**File > Reload World**).
 
-Si todo es correcto, desaparecerán los mensajes de licencia y la consola inferior mostrará el arranque de `supervisor` y los controladores `soccer_robot` sin errores (`[0.00] Game has begun`).
+Si todo quedó bien configurado, la consola de Webots mostrará el arranque de los controladores `soccer_robot` usando Python 3.9, la confirmación `Valid License`, la conexión local de los equipos (`team red`, `team blue`), `commentator` y `reporter`, el estado `aiwc.ready` de cada uno y, por último, `Starting match.`:
+
+![Consola de Webots confirmando licencia válida e inicio del partido](media/08_installation_complete.png)
 
 ## Solución rápida de problemas frecuentes
 

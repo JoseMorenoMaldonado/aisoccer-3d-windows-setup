@@ -1,0 +1,20 @@
+# Licencias y credenciales locales
+config.json
+*.lic
+
+# Binarios, instaladores y paquetes del simulador
+*.exe
+*.zip
+*.tar.gz
+aisoccer-3d*/
+
+# Caché y entornos virtuales de Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+
+# Archivos del sistema
+Thumbs.db
+Desktop.ini
